@@ -1,0 +1,113 @@
+Functions vary depending on the [https://github.com/aws404/SpellScript/wiki/Selectors selector] used. Below is a list of all the available functions for all the selectors.
+All the varibles have the required type listed in brackets after them, if your having troubles ensure to reference the [https://github.com/aws404/SpellScript/wiki/Data-Types data types and characteristics]
+
+== Spell Selector ==
+{| class="wikitable"
+! style="text-align: center; width: 10%" | Function
+! style="width: 33%" |Description
+! style="width: 20%" |Syntax
+! style="width: 32%" |Variables
+|-
+| style="text-align: center;" | Wait
+| Pause the script for the specified time
+| <code>spell.wait(time)</code>
+| time- time in milliseconds to wait (integer)
+|-
+| style="text-align: center;" | Stop
+| Hault the spells operation (automatic at the end of a spell file)
+| <code>spell.stop()</code>
+| 
+|}
+
+== Caster and Target Selectors ==
+{| class="wikitable"
+! style="text-align: center; width: 10%" | Function
+! style="width: 33%" |Description
+! style="width: 20%" |Syntax
+! style="width: 32%" |Variables
+|-
+| style="text-align: center;" | Adjust Health
+| Adjust the targets health
+| <code>target.adjustHealth(amount)</code>
+| amount- amount to adjust by, negative accepted (integer)
+|-
+| style="text-align: center;" | Set Health
+| Set the targets health
+| <code>target.setHealth(amount)</code>
+| amount- amount to set to (integer)
+|-
+| style="text-align: center;" | Adjust Hunger
+| Adjust the targets hunger
+| <code>target.adjustHunger(amount)</code>
+| amount- amount to adjust by, negative accepted (integer)
+|-
+| style="text-align: center;" | Set Hunger
+| Set the targets hunger
+| <code>target.setHunger(amount)</code>
+| amount- amount to set to (integer)
+|-
+| style="text-align: center;" | Teleport Relative
+| Teleports the target relative to their current location
+| <code>target.teleportRelative(x, y, z)</code>
+| x- amount to teleport in the x direction (double) <br> y- amount to teleport in the y direction (double) <br> z- amount to teleport in the z direction (double)
+|-
+| style="text-align: center;" | Ray-Trace Teleport
+| Sends a ray out the specified range (in blocks)</code> and teleport the target to whatever it hits or wherever it finishes
+| <code>target.rayTraceTeleport(range)</code>
+| range- the maximum range that the ray teleport will go (integer)
+|-
+| style="text-align: center;" | Play Sound
+| Plays the specified sound, plays to all entities in in area
+| <code>target.playSound(x, y, z, sound_name, volume, pitch)</code>
+| x- x coordinate to play the sound, relative to target (double) <br> y- x coordinate to play the sound, relative to target (double) <br> z- x coordinate to play the sound, relative to target (double) <br> sound_name- the name of the sound to play, must be a Bukkit sound name: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html (string) <br> volume- the volume to play the sound at (double) <br> pitch- the pitch to play the sound at (double)
+|-
+| style="text-align: center;" | Play Sound Player
+| Plays the specified sound, only to the target
+| <code>target.playSoundPlayer(x, y, z, sound_name, volume, pitch)</code>
+| x- x coordinate to play the sound, relative to target (double)<br> y- x coordinate to play the sound, relative to target (double) <br> z- x coordinate to play the sound, relative to target (double) <br> sound_name- the name of the sound to play, must be a Bukkit sound name: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Sound.html (string) <br> volume- the volume to play the sound at (double) <br> pitch- the pitch to play the sound at (double)
+|-
+| style="text-align: center;" | Particle
+| Creates a particle effect
+| <code>target.particle(x, y, z, dx, dy, dz, particle_name, speed, count)</code>
+| x- coordinate to summon particle, relative to target (double)<br> y- y coordinate to summon particle, relative to target (double)<br> z- z coordinate to summon particle, relative to target (double)<br> dx- spread of the particles in the x direction (double)<br> dy- spread of the particles in the y direction (double)<br> dz- spread of the particles in the z direction (double)<br> particle_name- the name of the particle, must be a Bukkit name: https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Particle.html (string)<br> speed- the speed of the particles (double)<br> count- the amount of particles to display (integer)
+|-
+| style="text-align: center;" | Send Message
+| Sends a chat message to the target
+| <code>target.sendMessage(message)</code>
+| message- chat message to send (string)
+|-
+| style="text-align: center;" | Fire
+| Sets the target on fire
+| <code>target.fire(time)</code>
+| time- how long the fire lasts, in milliseconds (integer)
+|-
+| style="text-align: center;" | Add Relative Motion
+| Adds motion to move the player, dependent on current facing direction
+| <code>target.addRelativeMotion(x, y)</code>
+| x- amount to move the player forwards/backwards (double) <br> y- amount to move the player up/down (double)
+|-
+| style="text-align: center;" | Add Motion
+| Adds motion to move the player on the cardinal dirrections
+| <code>target.addMotion(x, y, z)</code>
+| x- amount to move the player in the x direction (double) <br> y- amount to move the player in the y direction (double) <br> z- amount to move the player in the z direction (double)
+|-
+| style="text-align: center;" | Set Invulnerable
+| Sets the targets invulnerability status
+| <code>target.setInvulnerable(value)</code>
+| value- set target to be invulnerable or not (boolean)
+|-
+| style="text-align: center;" | Potion Effect
+| Apply a potion effect to the target
+| <code>target.effect(effect_name, duration, level, hide_particles)</code>
+| effect_name- The potion effect name, must be a Bukkit name https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Effect.html (string)<br> duration- how long the effect should last, in milliseconds (integer)<br> level- the level of the effect (integer) <br> hide_particles- whether the potion particles should be hidden or not (boolean)
+|-
+| style="text-align: center;" | Set Mana
+| Set the targets amount of mana
+| <code>target.setMana(amount)</code>
+| amount- amount to set to (integer)
+|-
+| style="text-align: center;" | Adjust Mana
+| Adjusts the targets amount of mana
+| <code>target.adjustMana(amount)</code>
+| amount- amount to adjust by, negative accepted (integer)
+|}
