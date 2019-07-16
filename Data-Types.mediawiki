@@ -1,0 +1,22 @@
+Spell Script uses the same main data types as most coding languages, these are:
+
+{|
+!Data Type
+!Characteristics
+|-
+|String
+|Strings are a piece of text, they must be contained within quotations ("")
+|-
+|Boolean
+|A Boolean is a simple true/false. It must be one of these options
+|-
+|Integer
+|An Integer is a whole number, it cannot contain decimals
+|-
+|Double
+|A Double is a 'floating point number', which means it can have a decimal place
+|-
+|Float
+|A Float is also a 'floating point number' and is basically a larger double
+|-
+|}
